@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard | Foodify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #202124;
+    }
+
+    /* Navbar */
+    .navbar {
+      background-color: #d44e1f;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 500;
+    }
+
+    .navbar .actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      transition: background 0.3s ease;
+    }
+
+    .navbar a:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Content */
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #202124;
+    }
+
+    .hotel-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .hotel-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .hotel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .hotel-card h3 {
+      margin-bottom: 12px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .hotel-card a {
+      display: inline-block;
+      background-color: #d44e1f;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .hotel-card a:hover {
+      background-color: #b73814;
+    }
+
+    .footer-links {
+      margin-top: 40px;
+      text-align: center;
+      font-size: 14px;
+      color: #5f6368;
+    }
+
+    .footer-links a {
+      color: #1a73e8;
+      text-decoration: none;
+      margin: 0 8px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px;
+      }
+      .navbar h1 {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <div class="navbar">
+    <h1>🍴 Foodify</h1>
+    <div class="actions">
+      <a href="{{ url_for('cart') }}">Cart ({{ cart_count }})</a>
+      {% if latest_order_id %}
+      <a href="{{ url_for('order_status', order_id=latest_order_id) }}">Track Order</a>
+      {% endif %}
+      <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container">
+    <h2>Available Hotels</h2>
+    <ul class="hotel-list">
+      {% for hotel in hotels %}
+      <li>
+        <div class="hotel-card">
+          <h3>{{ hotel[1] }}</h3>
+          <a href="{{ url_for('order', hotel_id=hotel[0]) }}">View Menu</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <div class="footer-links">
+    <a href="#">Help</a> · <a href="#">Privacy</a> · <a href="#">Terms</a>
+  </div>
+</body>
+</html>

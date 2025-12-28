@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="admin-container">
+    <h1>Admin Dashboard</h1>
+
+    <div class="dashboard-buttons">
+      <a class="btn" href="{{ url_for('admin_add_hotel') }}">➕ Add Hotel</a>
+      <a class="btn" href="{{ url_for('admin_add_menu') }}">🍴 Add Menu Item</a>
+      <a class="btn logout" href="{{ url_for('logout') }}">🚪 Logout</a>
+    </div>
+  </div>
+</body>
+</html>

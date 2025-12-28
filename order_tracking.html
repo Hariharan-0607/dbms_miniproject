@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+  <meta charset="UTF-8" />
+  <title>Order Tracking #{{ order_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Order Tracking - Order #{{ order_id }}</h1>
+    <p>Order Date: {{ order_date }}</p>
+    <p>Hotel: {{ hotel_name }}</p>
+
+    <h2>Order Items</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Quantity</th>
+          <th>Price (₹)</th>
+          <th>Subtotal (₹)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for name, qty, price in items %}
+        <tr>
+          <td>{{ name }}</td>
+          <td>{{ qty }}</td>
+          <td>{{ "%.2f"|format(price) }}</td>
+          <td>{{ "%.2f"|format(qty * price) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" align="right"><strong>Total</strong></td>
+          <td><strong>₹{{ "%.2f"|format(total) }}</strong></td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <h2>Order Status</h2>
+    <ul>
+      {% for status, timestamp in status_updates %}
+        <li><strong>{{ status }}</strong> at {{ timestamp.strftime("%Y-%m-%d %H:%M:%S") }}</li>
+      {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('customer_dashboard') }}" class="btn">Back to Dashboard</a>
+    <a href="{{ url_for('order_status', order_id=order_id) }}" class="btn">View Order Status</a>
+
+  </div>
+</body>
+</html>

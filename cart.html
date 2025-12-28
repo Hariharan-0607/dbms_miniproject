@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="cart-container">
+    <h1 class="cart-title">🛒 Your Cart</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    {% if cart %}
+      <div class="cart-items">
+        {% for id, item in cart.items() %}
+        <div class="cart-item">
+          <div class="item-info">
+            <h3>{{ item.name }}</h3>
+            <p class="price">₹{{ "%.2f"|format(item.price) }}</p>
+          </div>
+          <div class="item-details">
+            <p>Qty: <strong>{{ item.quantity }}</strong></p>
+            <p>Subtotal: <strong>₹{{ "%.2f"|format(item.price * item.quantity) }}</strong></p>
+          </div>
+          <a href="{{ url_for('remove_from_cart', item_id=id) }}" class="remove-btn">✖ Remove</a>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-summary">
+        <h2>Total: ₹{{ "%.2f"|format(total) }}</h2>
+        <form action="{{ url_for('place_order') }}" method="post">
+          <button class="btn checkout-btn" type="submit">Place Order</button>
+        </form>
+        <a class="btn secondary-btn" href="{{ url_for('customer_dashboard') }}">Continue Shopping</a>
+      </div>
+    {% else %}
+      <div class="empty-cart">
+        <img src="{{ url_for('static', filename='images/empty_cart.png') }}" alt="Empty Cart" />
+        <p>Your cart is currently empty.</p>
+        <a class="btn" href="{{ url_for('customer_dashboard') }}">Browse Hotels</a>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>

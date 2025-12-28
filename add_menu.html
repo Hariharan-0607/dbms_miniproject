@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Add Menu Item</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Add Menu Item</h1>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul class="flash-messages">
+          {% for msg in messages %}
+            <li>{{ msg }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="form-card">
+      <label for="hotel">Select Hotel:</label>
+      <select name="hotel_id" id="hotel" required>
+        {% for id, name in hotels %}
+          <option value="{{ id }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+
+      <input type="text" name="menu_name" placeholder="Enter Menu Item Name" required />
+      <input type="number" step="0.01" name="price" placeholder="Enter Price (₹)" required />
+
+      <button class="btn" type="submit">Add Menu Item</button>
+    </form>
+
+    <div class="button-row">
+      <a class="btn" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    </div>
+  </div>
+</body>
+</html>

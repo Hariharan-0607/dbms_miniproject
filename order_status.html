@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Order Status #{{ order_id }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="status-container">
+    <h1>Order Status for Order #{{ order_id }}</h1>
+
+    {% if status_history %}
+      <ul class="status-timeline">
+        {% for status, timestamp in status_history %}
+          <li>
+            <strong>{{ status }}</strong>
+            <small>{{ timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</small>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No status updates available yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('customer_dashboard') }}" class="btn">⬅️ Back to Dashboard</a>
+  </div>
+</body>
+</html>

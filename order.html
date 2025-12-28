@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order from {{ hotel_name }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="order-container">
+    <h1>Order from {{ hotel_name }}</h1>
+
+    <form method="POST" action="{{ url_for('add_to_cart_bulk') }}">
+      <input type="hidden" name="hotel_id" value="{{ hotel_id }}" />
+
+      <ul class="menu-list">
+        {% for item in menu_items %}
+        <li class="menu-item">
+          <div class="menu-info">
+            <span class="item-name">{{ item[1] }}</span>
+            <span class="item-price">₹{{ "%.2f"|format(item[2]) }}</span>
+          </div>
+          <input type="number" name="quantity_{{ item[0] }}" min="0" value="0" class="quantity-input" />
+        </li>
+        {% endfor %}
+      </ul>
+
+      <button type="submit" class="btn">Add Selected Items to Cart</button>
+    </form>
+
+    <div class="order-links">
+      <a href="{{ url_for('customer_dashboard') }}" class="link">⬅️ Back to Dashboard</a>
+      <a href="{{ url_for('cart') }}" class="link">🛒 View Cart</a>
+    </div>
+  </div>
+</body>
+</html>

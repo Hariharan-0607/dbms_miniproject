@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Foodify</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card elevated">
+      <h2 class="title">Login</h2>
+      <p class="subtitle">to continue to Foodify</p>
+
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash">{{ messages[0] }}</div>
+      {% endif %}
+      {% endwith %}
+
+      <form method="POST">
+        <input type="text" name="name" placeholder="Enter your name" required />
+        <input type="password" name="password" placeholder="Enter your password" required />
+
+        <div class="actions">
+
+          <button type="submit">Next</button>
+        </div>
+      </form>
+
+      <p class="footer-text">
+        <a href="{{ url_for('signup') }}">Create account</a>
+      </p>
+    </div>
+  </div>
+
+  <footer>
+    <select>
+      <option>English (India)</option>
+      <option>English (US)</option>
+      <option>Hindi</option>
+    </select>
+    <div class="footer-links">
+      <a href="#">Help</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </div>
+  </footer>
+</body>
+</html>
